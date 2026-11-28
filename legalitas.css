@@ -352,10 +352,6 @@ main {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .safety-gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .legal-navbar {
         flex-wrap: wrap;
     }
@@ -368,6 +364,12 @@ main {
     .legal-nav-link {
         flex: 1;
         text-align: center;
+    }
+}
+
+@media (max-width: 1024px) {
+    .safety-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
