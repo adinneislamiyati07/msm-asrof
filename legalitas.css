@@ -419,9 +419,31 @@ main {
         font-size: 13px;
     }
 
-    .safety-elements,
-    .safety-gallery {
+    .safety-elements {
         grid-template-columns: 1fr;
+    }
+
+    .safety-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .safety-gallery .document-placeholder {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .safety-gallery .document-placeholder i {
+        font-size: 24px;
+    }
+
+    .safety-gallery .document-placeholder strong {
+        font-size: 11px;
+    }
+
+    .safety-gallery .document-placeholder span {
+        font-size: 9px;
+        line-height: 1.5;
     }
 
     .legal-nav {
