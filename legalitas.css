@@ -354,6 +354,12 @@ main {
 
     .legal-navbar {
         flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .legal-home-link {
+        margin-left: auto;
+        text-align: right;
     }
 
     .legal-nav {
@@ -378,6 +384,12 @@ main {
         align-items: flex-start;
         flex-direction: column;
         padding: 14px 5%;
+    }
+
+    .legal-home-link {
+        align-self: flex-end;
+        margin-left: auto;
+        text-align: right;
     }
 
     main,
