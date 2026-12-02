@@ -99,7 +99,10 @@ if (seatFilter && busGrid && busFilterStatus && fleetToggle) {
         const selectButton = card.querySelector(".detail-button");
         selectButton.type = "button";
         selectButton.dataset.unit = String(unit);
-        selectButton.innerHTML = 'Tambah ke Form <i class="fas fa-plus"></i>';
+        const isConfigurable = window.busFleet?.find(bus => bus.unit === unit)?.variants;
+        selectButton.innerHTML = isConfigurable
+            ? 'Pilih Konfigurasi <i class="fas fa-arrow-right"></i>'
+            : 'Tambah ke Form <i class="fas fa-plus"></i>';
     });
 
     seatFilter.querySelectorAll("option[value]").forEach(option => {
@@ -109,18 +112,28 @@ if (seatFilter && busGrid && busFilterStatus && fleetToggle) {
         }
 
         const matchingBuses = busCards.filter(card => {
-            const seatCount = card.querySelector(".seat-badge")?.textContent.match(/\d+/)?.[0];
-            return seatCount === option.value;
+            const seatCounts = card.querySelector(".seat-badge")?.dataset.seatCounts
+                ?.split(",")
+                || [card.querySelector(".seat-badge")?.textContent.match(/\d+/)?.[0] || ""];
+            return seatCounts.includes(option.value);
         }).length;
 
-        option.textContent = `${option.value} Seat (${matchingBuses} bus)`;
+        const capacityLabel = option.value === "28"
+            ? "28 Seat (Legrest)"
+            : `${option.value} Seat`;
+        option.textContent = `${capacityLabel} (${matchingBuses} bus)`;
     });
 
     let showAllBuses = false;
     function updateFleetView() {
         const selectedSeat = seatFilter.value;
         const visibleCards = selectedSeat
-            ? busCards.filter(card => card.querySelector(".seat-badge")?.textContent.match(/\d+/)?.[0] === selectedSeat)
+            ? busCards.filter(card => {
+                const badge = card.querySelector(".seat-badge");
+                const seatCounts = badge?.dataset.seatCounts?.split(",")
+                    || [badge?.textContent.match(/\d+/)?.[0] || ""];
+                return seatCounts.includes(selectedSeat);
+            })
             : showAllBuses
                 ? busCards
                 : featuredCards;
@@ -149,12 +162,16 @@ if (seatFilter && busGrid && busFilterStatus && fleetToggle) {
             : "fa-solid fa-arrow-right";
     }
 
-    seatFilter.addEventListener("change", updateFleetView);
+    seatFilter.addEventListener("change", () => {
+        updateFleetView();
+        syncBusDetailLinks();
+    });
     fleetToggle.addEventListener("click", () => {
         const isCollapsingFleet = showAllBuses;
         showAllBuses = !showAllBuses;
         seatFilter.value = "";
         updateFleetView();
+        syncBusDetailLinks();
 
         if (isCollapsingFleet) {
             document.getElementById("armada")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -169,6 +186,12 @@ function selectBus(busName) {
     const unit = unitMatch ? String(Number(unitMatch[1])) : "";
     if (!unit) {
         console.error("Tidak dapat memilih bus: nomor unit tidak ditemukan.");
+        return;
+    }
+    const bus = busFleet?.find(item => String(item.unit) === unit);
+    if (bus?.variants) {
+        const variant = seatFilter?.value === "28" ? "legrest" : "standard";
+        window.location.href = getBusDetailHref(unit, variant);
         return;
     }
     if (isUnitUnavailable(unit)) {
@@ -251,6 +274,7 @@ const busPriceClassBySeat = {
 };
 const formatRupiah = amount => `Rp ${amount.toLocaleString("id-ID")}`;
 const reservationBusStorageKey = "msm_reservation_bus_units";
+const reservationVariantStorageKey = "msm_reservation_bus_variants";
 const reservationDateStorageKey = "msm_reservation_date";
 const reservationDurationStorageKey = "msm_reservation_duration";
 const reservationDestinationStorageKey = "msm_reservation_destination";
@@ -267,8 +291,12 @@ function getBookedUnits() {
     );
 }
 
-function getBusDetailHref(unit) {
+function getBusDetailHref(unit, variantId = "standard") {
     const params = new URLSearchParams({ unit: String(unit) });
+    const bus = busFleet?.find(item => String(item.unit) === String(unit));
+    if (bus?.variants) {
+        params.set("variant", bus.variants[variantId] ? variantId : "standard");
+    }
     const date = reservationDateInput?.value || sessionStorage.getItem(reservationDateStorageKey);
     const destination = reservationDestinationSelect?.value || sessionStorage.getItem(reservationDestinationStorageKey);
     const duration = reservationDurationSelect?.value || sessionStorage.getItem(reservationDurationStorageKey);
@@ -281,7 +309,8 @@ function getBusDetailHref(unit) {
 
 function syncBusDetailLinks() {
     busGrid?.querySelectorAll(".bus-card-link").forEach(link => {
-        link.href = getBusDetailHref(link.dataset.unit);
+        const variant = seatFilter?.value === "28" ? "legrest" : "standard";
+        link.href = getBusDetailHref(link.dataset.unit, variant);
     });
 }
 
@@ -324,15 +353,42 @@ function getReservationBusSelects() {
     return Array.from(reservationBusList?.querySelectorAll(".reservation-bus-select") || []);
 }
 
+function getStoredReservationBusVariants() {
+    const storedVariants = sessionStorage.getItem(reservationVariantStorageKey) || "";
+    return new Map(storedVariants.split(",").filter(Boolean).map(entry => {
+        const [unit, variant] = entry.split(":");
+        return [unit, variant];
+    }));
+}
+
+function getReservationBusVariantSelect(select) {
+    return select.closest(".reservation-bus-row")?.querySelector(".reservation-bus-variant") || null;
+}
+
+function getSelectedReservationVariant(select) {
+    const variantSelect = getReservationBusVariantSelect(select);
+    return variantSelect && !variantSelect.hidden ? variantSelect.value : "standard";
+}
+
 function saveReservationBusSelection() {
-    const selectedUnits = [...new Set(
-        getReservationBusSelects().map(select => select.value).filter(Boolean)
-    )];
+    const selects = getReservationBusSelects();
+    const selectedUnits = [...new Set(selects.map(select => select.value).filter(Boolean))];
+    const selectedVariants = selects
+        .filter(select => select.value && busFleet.find(bus =>
+            String(bus.unit) === select.value && bus.variants
+        ))
+        .map(select => `${select.value}:${getSelectedReservationVariant(select)}`);
 
     if (selectedUnits.length > 0) {
         sessionStorage.setItem(reservationBusStorageKey, selectedUnits.join(","));
     } else {
         sessionStorage.removeItem(reservationBusStorageKey);
+    }
+
+    if (selectedVariants.length > 0) {
+        sessionStorage.setItem(reservationVariantStorageKey, selectedVariants.join(","));
+    } else {
+        sessionStorage.removeItem(reservationVariantStorageKey);
     }
 }
 
@@ -347,6 +403,7 @@ function syncBusCardSelection() {
         const isBooked = bookedUnits.has(button.dataset.unit);
         const isLoading = !reservationsLoaded && !availabilityError;
         const isUnavailable = isBooked || isLoading || availabilityError;
+        const bus = busFleet.find(item => String(item.unit) === button.dataset.unit);
         button.disabled = isSelected || isUnavailable;
         button.setAttribute("aria-pressed", String(isSelected));
         button.innerHTML = isBooked
@@ -357,18 +414,52 @@ function syncBusCardSelection() {
                     ? 'Ketersediaan gagal dimuat'
                     : isLoading
                     ? 'Memuat ketersediaan'
-                    : 'Tambah ke Form <i class="fas fa-plus" aria-hidden="true"></i>';
+                    : bus?.variants
+                        ? 'Pilih Konfigurasi <i class="fas fa-arrow-right" aria-hidden="true"></i>'
+                        : 'Tambah ke Form <i class="fas fa-plus" aria-hidden="true"></i>';
     });
+}
+
+function updateReservationBusVariantControl(select, bus, variantId, isUnavailable) {
+    const variantSelect = getReservationBusVariantSelect(select);
+    if (!variantSelect) return;
+
+    const row = select.closest(".reservation-bus-row");
+    if (!bus?.variants) {
+        row?.classList.remove("has-variant");
+        variantSelect.hidden = true;
+        variantSelect.disabled = true;
+        variantSelect.replaceChildren();
+        return;
+    }
+
+    row?.classList.add("has-variant");
+    variantSelect.hidden = false;
+    variantSelect.disabled = isUnavailable;
+    variantSelect.setAttribute("aria-label", `Pilih konfigurasi ${bus.name}`);
+    variantSelect.replaceChildren(...Object.entries(bus.variants).map(([id, configuration]) => {
+        const label = configuration.dailyRate
+            ? `${configuration.label} - ${formatRupiah(configuration.dailyRate)} / hari`
+            : `${configuration.label} (${configuration.seatCount} Seat)`;
+        return new Option(label, id);
+    }));
+    variantSelect.value = bus.variants[variantId] ? variantId : "standard";
 }
 
 function syncReservationBusOptions() {
     const selects = getReservationBusSelects();
     const bookedUnits = getBookedUnits();
     const selectedUnits = selects.map(select => select.value || select.dataset.requestedUnit || "").filter(Boolean);
+    const storedVariants = getStoredReservationBusVariants();
 
-    selects.forEach(select => {
+    selects.forEach((select, selectIndex) => {
         const selectedUnit = select.value || select.dataset.requestedUnit || "";
-        const unavailableUnits = new Set(selectedUnits.filter(unit => unit !== selectedUnit));
+        const selectedVariant = select.value
+            ? getSelectedReservationVariant(select)
+            : select.dataset.requestedVariant || storedVariants.get(selectedUnit) || "standard";
+        const unavailableUnits = new Set(
+            selectedUnits.filter((unit, index) => index !== selectIndex && unit)
+        );
         select.replaceChildren(new Option("Pilih unit bus", ""));
 
         busFleet.forEach(bus => {
@@ -383,8 +474,11 @@ function syncReservationBusOptions() {
                         : isLoading
                             ? " - Memuat ketersediaan"
                             : "";
+                const busLabel = bus.variants
+                    ? `${bus.name} (${bus.seatCount} / ${bus.variants.legrest.seatCount} Seat - tersedia Legrest)`
+                    : `${bus.name} (${bus.seatCount} Seat)`;
                 const option = new Option(
-                    `${bus.name} (${bus.seatCount} Seat)${availabilityLabel}`,
+                    `${busLabel}${availabilityLabel}`,
                     bus.unit
                 );
                 option.disabled = isUnavailable;
@@ -393,7 +487,11 @@ function syncReservationBusOptions() {
         });
 
         select.value = selectedUnit;
+        const bus = busFleet.find(item => String(item.unit) === selectedUnit);
+        const isUnavailable = !reservationsLoaded || availabilityError || bookedUnits.has(selectedUnit);
+        updateReservationBusVariantControl(select, bus, selectedVariant, isUnavailable);
         delete select.dataset.requestedUnit;
+        delete select.dataset.requestedVariant;
     });
 
     const canAddBus = selects.length < busFleet.length && reservationsLoaded && !availabilityError;
@@ -410,7 +508,7 @@ function syncReservationBusOptions() {
     updateAvailabilityStatus(bookedUnits);
 }
 
-function addReservationBus(unit = "") {
+function addReservationBus(unit = "", variant = "standard") {
     const row = document.createElement("div");
     row.className = "reservation-bus-row";
 
@@ -418,8 +516,28 @@ function addReservationBus(unit = "") {
     select.className = "reservation-bus-select";
     select.setAttribute("aria-label", `Pilih unit bus ${getReservationBusSelects().length + 1}`);
     select.required = true;
-    if (unit) select.dataset.requestedUnit = unit;
+    if (unit) {
+        select.dataset.requestedUnit = unit;
+        select.dataset.requestedVariant = variant;
+    }
+    const variantSelect = document.createElement("select");
+    variantSelect.className = "reservation-bus-variant";
+    variantSelect.setAttribute("aria-label", "Pilih konfigurasi bus");
+    variantSelect.hidden = true;
+    variantSelect.disabled = true;
+    variantSelect.addEventListener("change", () => {
+        saveReservationBusSelection();
+        updateReservationPrice();
+    });
     select.addEventListener("change", () => {
+        const isDuplicate = select.value && getReservationBusSelects().some(other =>
+            other !== select && other.value === select.value
+        );
+        if (isDuplicate) {
+            window.alert("Unit fisik yang sama tidak dapat dipilih lebih dari sekali.");
+            select.value = "";
+        }
+        variantSelect.value = "standard";
         syncReservationBusOptions();
         updateReservationPrice();
     });
@@ -435,7 +553,7 @@ function addReservationBus(unit = "") {
         updateReservationPrice();
     });
 
-    row.append(select, removeButton);
+    row.append(select, variantSelect, removeButton);
     reservationBusList.appendChild(row);
     syncReservationBusOptions();
     updateReservationPrice();
@@ -454,14 +572,27 @@ function getReservationBusPrices() {
 
     const buses = selects.map(select => {
         const bus = busFleet.find(item => String(item.unit) === select.value);
-        const priceClass = busPriceClassBySeat[bus?.seatCount];
+        const variantId = getSelectedReservationVariant(select);
+        const configuration = bus?.variants?.[variantId] || bus;
+        const seatCount = configuration?.seatCount || bus?.seatCount;
+        const priceClass = busPriceClassBySeat[seatCount];
         const classRate = priceClass === "big" ? 0 : priceClass === "medium" ? 1 : -1;
-        const unitPrice = classRate < 0 ? null : route.rates[duration]?.[classRate];
+        const unitPrice = Number.isSafeInteger(configuration?.dailyRate)
+            ? configuration.dailyRate * duration
+            : classRate < 0 ? null : route.rates[duration]?.[classRate];
 
-        return bus && unitPrice ? { bus, unitPrice } : null;
+        return bus && Number.isSafeInteger(unitPrice)
+            ? { bus, configuration, variantId, seatCount, unitPrice }
+            : null;
     });
 
     return buses.every(Boolean) ? buses : null;
+}
+
+function getReservationBusLabel({ bus, configuration }) {
+    return bus.variants
+        ? `${bus.name} - ${configuration.label}`
+        : `${bus.name} (${configuration.seatCount || bus.seatCount} Seat)`;
 }
 
 function updateReservationPrice() {
@@ -482,6 +613,7 @@ function resetReservationForm() {
     sessionStorage.removeItem(reservationDateStorageKey);
     sessionStorage.removeItem(reservationDurationStorageKey);
     sessionStorage.removeItem(reservationDestinationStorageKey);
+    sessionStorage.removeItem(reservationVariantStorageKey);
     reservationDurationSelect.replaceChildren(new Option("Pilih tujuan terlebih dahulu", ""));
     reservationDurationSelect.disabled = true;
     reservationBusList.replaceChildren();
@@ -491,6 +623,7 @@ function resetReservationForm() {
 
 const reservationParams = new URLSearchParams(window.location.search);
 const requestedUnit = reservationParams.get("unit");
+const requestedVariant = reservationParams.get("variant") || "standard";
 const requestedSeat = reservationParams.get("seat");
 const requestedDate = reservationParams.get("date") || sessionStorage.getItem(reservationDateStorageKey) || "";
 const requestedDestination = reservationParams.get("tujuan") || sessionStorage.getItem(reservationDestinationStorageKey) || "";
@@ -513,14 +646,21 @@ if (reservationBusList) {
             .filter(unit => busFleet.some(bus => String(bus.unit) === unit)) || [];
         const selectedUnits = new Set(savedUnits);
         const requestedBus = busFleet.find(bus => String(bus.unit) === requestedUnit)
-            || busFleet.find(bus => bus.seatCount === Number(requestedSeat));
+            || busFleet.find(bus => bus.seatCount === Number(requestedSeat)
+                || Object.values(bus.variants || {}).some(variant => variant.seatCount === Number(requestedSeat)));
 
         if (requestedBus) {
             selectedUnits.add(String(requestedBus.unit));
         }
 
         if (selectedUnits.size > 0) {
-            selectedUnits.forEach(unit => addReservationBus(unit));
+            const storedVariants = getStoredReservationBusVariants();
+            selectedUnits.forEach(unit => {
+                const variant = unit === requestedUnit
+                    ? requestedVariant
+                    : storedVariants.get(unit) || "standard";
+                addReservationBus(unit, variant);
+            });
         } else {
             addReservationBus();
         }
@@ -655,7 +795,7 @@ ${penjemputan}
 ${jam}
 
 🚌 *Unit Bus (Seat)*
-${busPrices.map(({ bus, unitPrice }, index) => `${index + 1}. ${bus.name} (${bus.seatCount} Seat) — ${formatRupiah(unitPrice)}`).join("\n")}
+${busPrices.map((item, index) => `${index + 1}. ${getReservationBusLabel(item)} — ${formatRupiah(item.unitPrice)}`).join("\n")}
 
 📝 *Jumlah Unit*
 ${busPrices.length} Unit
@@ -687,7 +827,7 @@ Terima kasih 🙏`;
                 penjemputan: penjemputan.trim(),
                 jam,
                 telepon: telepon.trim(),
-                buses: busPrices.map(({ bus }) => `${bus.name} (${bus.seatCount} Seat)`),
+                buses: busPrices.map(getReservationBusLabel),
                 busUnits: busPrices.map(({ bus }) => bus.unit),
                 harga,
                 status: "pending",
