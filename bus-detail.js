@@ -9,15 +9,22 @@ const busFleet = window.busFleet;
 const reservationDateStorageKey = "msm_reservation_date";
 const reservationDurationStorageKey = "msm_reservation_duration";
 const reservationDestinationStorageKey = "msm_reservation_destination";
+const formatRupiah = amount => `Rp ${amount.toLocaleString("id-ID")}`;
 let bookedTrips = [];
 let availabilityState = "loading";
 let availabilityErrorCode = "";
 const bus = Array.isArray(busFleet)
     ? busFleet.find(item => item.unit === requestedUnit)
     : null;
+const requestedVariant = detailParams.get("variant");
+let selectedVariant = bus?.variants?.[requestedVariant] ? requestedVariant : "standard";
 
-function createPhotoGallery(label, property, icon) {
-    const configuredPhotos = bus[`${property}Photos`];
+function getBusConfiguration() {
+    return bus?.variants?.[selectedVariant] || bus;
+}
+
+function createPhotoGallery(label, property, icon, configuration = bus) {
+    const configuredPhotos = configuration?.[`${property}Photos`] || bus[`${property}Photos`];
     const photos = Array.isArray(configuredPhotos)
         ? configuredPhotos
         : bus[property]
@@ -152,6 +159,7 @@ function addSpec(list, label, value) {
     description.textContent = value || "Informasi belum tersedia";
     item.append(term, description);
     list.appendChild(item);
+    return description;
 }
 
 if (!Array.isArray(busFleet)) {
@@ -175,14 +183,37 @@ if (!Array.isArray(busFleet)) {
             <h1>${bus.name}</h1>
         </div>
         <span class="detail-seat-badge">${bus.seatCount} SEAT</span>`;
+    const seatBadge = heading.querySelector(".detail-seat-badge");
+
+    let variantToggle = null;
+    const variantButtons = new Map();
+    if (bus.variants) {
+        variantToggle = document.createElement("div");
+        variantToggle.className = "detail-variant-toggle";
+        variantToggle.setAttribute("role", "group");
+        variantToggle.setAttribute("aria-label", "Pilih konfigurasi bus");
+        Object.entries(bus.variants).forEach(([variantId, configuration]) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "detail-variant-button";
+            button.textContent = variantId === "legrest"
+                ? "Tipe Legrest VIP (28 Seat)"
+                : "Tipe Standar";
+            button.setAttribute("aria-pressed", String(variantId === selectedVariant));
+            button.addEventListener("click", () => {
+                selectedVariant = variantId;
+                renderSelectedVariant();
+            });
+            variantButtons.set(variantId, button);
+            variantToggle.appendChild(button);
+        });
+    }
 
     const gallery = document.createElement("section");
     gallery.className = "detail-gallery";
     gallery.setAttribute("aria-label", "Foto armada");
-    gallery.append(
-        createPhotoGallery("Eksterior", "exterior", "fa-solid fa-bus"),
-        createPhotoGallery("Interior", "interior", "fa-solid fa-chair")
-    );
+    const exteriorGallery = createPhotoGallery("Eksterior", "exterior", "fa-solid fa-bus", bus);
+    gallery.append(exteriorGallery);
 
     const specsPanel = document.createElement("section");
     specsPanel.className = "detail-panel";
@@ -192,18 +223,16 @@ if (!Array.isArray(busFleet)) {
     addSpec(specs, "Tipe unit", bus.type);
     addSpec(specs, "Tahun unit", bus.year);
     addSpec(specs, "Merek unit", bus.brand);
-    addSpec(specs, "Kapasitas", `${bus.seatCount} seat`);
+    const capacityValue = addSpec(specs, "Kapasitas", `${bus.seatCount} seat`);
+    const dailyRateValue = bus.variants
+        ? addSpec(specs, "Tarif", "Sesuai rute dan durasi")
+        : null;
 
     const facilitiesPanel = document.createElement("section");
     facilitiesPanel.className = "detail-facilities-section";
     facilitiesPanel.innerHTML = "<h3>Fasilitas</h3>";
     const facilities = document.createElement("ul");
     facilities.className = "detail-facilities";
-    bus.facilities.forEach(name => {
-        const item = document.createElement("li");
-        item.innerHTML = `<i class="fa-solid fa-check" aria-hidden="true"></i>${name}`;
-        facilities.appendChild(item);
-    });
     facilitiesPanel.appendChild(facilities);
     specsPanel.append(specs, facilitiesPanel);
 
@@ -233,15 +262,16 @@ if (!Array.isArray(busFleet)) {
     availabilityMessage.setAttribute("role", "status");
 
     function updateReserveLink(label, isDisabled, isBooked = false) {
+        const configurationLabel = bus.variants ? ` - ${getBusConfiguration().label}` : "";
         reserveLink.innerHTML = label;
         reserveLink.classList.toggle("is-disabled", isDisabled);
         reserveLink.classList.toggle("is-booked", isBooked);
         reserveLink.setAttribute("aria-disabled", String(isDisabled));
         reserveLink.setAttribute("aria-label", isBooked
-            ? `${bus.name} Booked pada tanggal yang dipilih`
+            ? `${bus.name}${configurationLabel} Booked pada tanggal yang dipilih`
             : isDisabled
                 ? `Pilih tanggal perjalanan untuk ${bus.name}`
-                : `Tambah ${bus.name} ke form reservasi`);
+                : `Tambah ${bus.name}${configurationLabel} ke form reservasi`);
         if (isDisabled) {
             reserveLink.removeAttribute("href");
         } else {
@@ -250,6 +280,7 @@ if (!Array.isArray(busFleet)) {
             const duration = detailParams.get("durasi") || sessionStorage.getItem(reservationDurationStorageKey) || "1";
             if (destination) params.set("tujuan", destination);
             params.set("durasi", duration);
+            if (bus.variants) params.set("variant", selectedVariant);
             reserveLink.href = `index.html?${params.toString()}#reservasi`;
         }
     }
@@ -290,6 +321,48 @@ if (!Array.isArray(busFleet)) {
         }
     }
 
+    function renderSelectedVariant() {
+        const configuration = getBusConfiguration();
+        const seatCount = configuration.seatCount || bus.seatCount;
+        seatBadge.textContent = `${seatCount} SEAT`;
+        capacityValue.textContent = `${seatCount} seat`;
+        if (dailyRateValue) {
+            dailyRateValue.textContent = configuration.dailyRate
+                ? `${formatRupiah(configuration.dailyRate)} / hari`
+                : "Sesuai rute dan durasi";
+        }
+
+        facilities.replaceChildren();
+        (configuration.facilities || bus.facilities || []).forEach(name => {
+            const item = document.createElement("li");
+            const icon = document.createElement("i");
+            icon.className = "fa-solid fa-check";
+            icon.setAttribute("aria-hidden", "true");
+            item.append(icon, document.createTextNode(name));
+            facilities.appendChild(item);
+        });
+
+        gallery.replaceChildren(
+            exteriorGallery,
+            createPhotoGallery("Interior", "interior", "fa-solid fa-chair", configuration)
+        );
+        variantButtons.forEach((button, variantId) => {
+            const isSelected = variantId === selectedVariant;
+            button.classList.toggle("is-active", isSelected);
+            button.setAttribute("aria-pressed", String(isSelected));
+        });
+
+        if (bus.variants) {
+            detailParams.set("variant", selectedVariant);
+            window.history.replaceState(
+                null,
+                "",
+                `${window.location.pathname}?${detailParams.toString()}${window.location.hash}`
+            );
+        }
+        updateAvailability();
+    }
+
     dateInput.addEventListener("change", () => {
         if (dateInput.value) {
             sessionStorage.setItem(reservationDateStorageKey, dateInput.value);
@@ -302,7 +375,8 @@ if (!Array.isArray(busFleet)) {
     availabilityPanel.append(dateLabel, dateInput, availabilityMessage, reserveLink);
     facilitiesPanel.appendChild(availabilityPanel);
 
-    detailRoot.replaceChildren(heading, gallery, content);
+    detailRoot.replaceChildren(...[heading, variantToggle, gallery, content].filter(Boolean));
+    renderSelectedVariant();
 
     onSnapshot(collection(db, "busAvailability"), snapshot => {
         bookedTrips = snapshot.docs.map(documentSnapshot => documentSnapshot.data());
