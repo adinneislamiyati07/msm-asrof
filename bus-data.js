@@ -21,7 +21,7 @@ window.busFleet = [
         "name": "MSM 001",
         "seatCount": 59,
         "exteriorPhotos": [
-    "images/inte1(001).jpg",
+    "images/ekste1(001).jpg",
     "images/ekste2(001).jpg",
     "images/ekste3(001).jpg",
     "images/ekste4(001).jpg"
