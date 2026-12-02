@@ -982,6 +982,109 @@ select {
     border-bottom: 1px solid #eee;
 }
 
+.terms-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 11px 15px;
+    border: 1px solid #ead8b4;
+    border-radius: 8px;
+    background: #fcf8ef;
+    color: #9a6d25;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .2s;
+}
+
+.terms-button:hover {
+    background: #f8efd9;
+    border-color: #d6a84f;
+    transform: translateY(-1px);
+}
+
+.terms-button:focus-visible,
+.terms-dialog-close:focus-visible,
+.terms-image-link:focus-visible {
+    outline: 3px solid rgba(214, 168, 79, .55);
+    outline-offset: 3px;
+}
+
+.terms-dialog {
+    width: min(900px, calc(100% - 32px));
+    max-width: none;
+    max-height: 92vh;
+    margin: auto;
+    padding: 22px;
+    overflow: auto;
+    border: 0;
+    border-radius: 16px;
+    background: #fff;
+    color: #222;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
+}
+
+.terms-dialog::backdrop {
+    background: rgba(15, 15, 15, .72);
+    backdrop-filter: blur(4px);
+}
+
+.terms-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.terms-dialog-header h3 {
+    font-size: 17px;
+}
+
+.terms-dialog-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: #f5f4f1;
+    color: #555;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.terms-dialog-close:hover {
+    background: #f8efd9;
+    color: #9a6d25;
+}
+
+.terms-image-link {
+    display: block;
+    border-radius: 8px;
+    line-height: 0;
+}
+
+.terms-image-link img {
+    display: block;
+    width: 100%;
+    max-height: calc(92vh - 120px);
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.terms-dialog-hint {
+    margin-top: 12px;
+    color: #777;
+    font-size: 11px;
+    text-align: center;
+}
+
 .form-icon {
     width: 55px;
     height: 55px;
@@ -2008,6 +2111,22 @@ footer {
 
     .reservation-box {
         padding: 25px 18px;
+    }
+
+    .form-title {
+        flex-wrap: wrap;
+    }
+
+    .terms-button {
+        margin-left: 70px;
+    }
+
+    .terms-dialog {
+        padding: 15px;
+    }
+
+    .terms-dialog-header h3 {
+        font-size: 15px;
     }
 
     .destination-content h2 {
