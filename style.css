@@ -982,6 +982,19 @@ select {
     border-bottom: 1px solid #eee;
 }
 
+.form-title-main {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    gap: 15px;
+    min-width: 0;
+}
+
+.form-title-copy {
+    flex: 1;
+    min-width: 0;
+}
+
 .terms-button {
     display: inline-flex;
     align-items: center;
@@ -2115,6 +2128,15 @@ footer {
 
     .form-title {
         flex-wrap: wrap;
+    }
+
+    .form-title-main {
+        flex-basis: 100%;
+        gap: 12px;
+    }
+
+    .form-title h3 {
+        font-size: 15px;
     }
 
     .terms-button {
