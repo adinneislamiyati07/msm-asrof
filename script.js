@@ -28,6 +28,33 @@ if (menuButton && navMenu) {
     });
 }
 
+const termsButton = document.getElementById("termsButton");
+const termsDialog = document.getElementById("termsDialog");
+const termsDialogClose = document.getElementById("termsDialogClose");
+
+if (termsButton instanceof HTMLButtonElement && termsDialog instanceof HTMLDialogElement) {
+    termsButton.addEventListener("click", () => termsDialog.showModal());
+    termsDialogClose?.addEventListener("click", () => termsDialog.close());
+
+    termsDialog.addEventListener("click", event => {
+        const bounds = termsDialog.getBoundingClientRect();
+        const isOutsideDialog =
+            event.clientX < bounds.left ||
+            event.clientX > bounds.right ||
+            event.clientY < bounds.top ||
+            event.clientY > bounds.bottom;
+
+        if (isOutsideDialog) termsDialog.close();
+    });
+
+    termsDialog.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            event.preventDefault();
+            termsDialog.close();
+        }
+    });
+}
+
 
 /* ================= HERO BACKGROUND SLIDER ================= */
 
