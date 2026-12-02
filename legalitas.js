@@ -15,3 +15,12 @@ document.querySelectorAll(".document-image").forEach(image => {
         showDocument();
     }
 });
+
+const legalNavLinks = document.querySelectorAll(".legal-nav-link");
+
+legalNavLinks.forEach(link => {
+    link.addEventListener("click", () => {
+        legalNavLinks.forEach(item => item.classList.remove("active"));
+        link.classList.add("active");
+    });
+});
