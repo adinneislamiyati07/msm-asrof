@@ -385,6 +385,7 @@
 
 .detail-availability {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
     margin-top: 24px;
 }
@@ -397,6 +398,8 @@
 
 .detail-availability input {
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
     min-height: 46px;
     padding: 10px 12px;
     border: 1px solid #dedbd4;
@@ -469,10 +472,6 @@
     .detail-photo img,
     .detail-photo-placeholder {
         min-height: 220px;
-    }
-
-    .detail-photo {
-        aspect-ratio: 1.35;
     }
 
     .detail-panel {
