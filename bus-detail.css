@@ -397,9 +397,11 @@
 }
 
 .detail-availability input {
+    display: block;
     width: 100%;
     min-width: 0;
     max-width: 100%;
+    box-sizing: border-box;
     min-height: 46px;
     padding: 10px 12px;
     border: 1px solid #dedbd4;
@@ -407,6 +409,8 @@
     background: #fff;
     color: #222;
     font: inherit;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 .detail-availability input:focus {
