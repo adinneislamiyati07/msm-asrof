@@ -144,7 +144,7 @@
 .detail-photo {
     display: none;
     position: relative;
-    aspect-ratio: 4 / 3; /* Titik tengah landscape & portrait. Ganti ke 1 / 1 jika ingin kotak persegi */
+    aspect-ratio: 4 / 4; /* Titik tengah landscape & portrait. Ganti ke 1 / 1 jika ingin kotak persegi */
     margin: 0;
     overflow: hidden;
     border-radius: 12px;

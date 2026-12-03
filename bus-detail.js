@@ -30,7 +30,7 @@ function createPhotoGallery(label, property, icon, configuration = bus) {
         : bus[property]
             ? [bus[property]]
             : [];
-    const slideCount = Math.max(4, photos.length);
+    const slideCount = Math.max(1, photos.length);
     const gallery = document.createElement("section");
     gallery.className = "detail-gallery-card";
     gallery.setAttribute("aria-label", `Galeri foto ${label.toLowerCase()}`);

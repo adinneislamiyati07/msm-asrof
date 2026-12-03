@@ -21,16 +21,18 @@ window.busFleet = [
         "name": "MSM 001",
         "seatCount": 59,
         "exteriorPhotos": [
-    "images/ekste1(001).jpg",
-    "images/ekste2(001).jpg",
-    "images/ekste3(001).jpg",
-    "images/ekste4(001).jpg"
+    "images/msm-001-eksterior1.jpg",
+    "images/msm-001-eksterior2.jpg",
+    "images/msm-001-eksterior3.jpg",
+    "images/msm-001-eksterior4.jpg"
         ],
         "interiorPhotos": [
-    "images/inte1(001).jpg",
-    "images/inte2(001).jpg",
-    "images/inte3(001).jpg",
-    "images/inte4(001).jpg"
+    "images/msm-001-interior1.jpg",
+    "images/msm-001-interior2.jpg",
+    "images/msm-001-interior3.jpg",
+    "images/msm-001-interior4.jpg",
+    "images/msm-001-interior5.jpg",
+    "images/msm-001-interior6.jpg"
         ],
         "type": "JETBUS 5 SINGLE GLASS",
         "year": "2017", 
@@ -46,16 +48,16 @@ window.busFleet = [
         "name": "MSM 002",
         "seatCount": 59,
         "exteriorPhotos": [
-    "images/ekste1(002).jpg",
-    "images/ekste2(002).jpg",
-    "images/ekste3(002).jpg",
-    "images/ekste4(002).jpg"
+    "images/msm-002-eksterior1.jpg",
+    "images/msm-002-eksterior2.jpg",
+    "images/msm-002-eksterior3.jpg"
         ],
         "interiorPhotos": [
-    "images/MSM004-interior-1.jpg",
-    "images/MSM004-interior-2.jpg",
-    "images/MSM004-interior-3.jpg",
-    "images/MSM004-interior-4.jpg"
+    "images/msm-002-interior1.jpg",
+    "images/msm-002-interior2.jpg",
+    "images/msm-002-interior3.jpg",
+    "images/msm-002-interior4.jpg",
+    "images/msm-002-interior5.jpg"
         ],
         "type": "JETBUS 3 DOUBLE GLASS",
         "year": "2018",
@@ -97,16 +99,16 @@ window.busFleet = [
         "name": "MSM 004",
         "seatCount": 59,
         "exteriorPhotos": [
-    "images/msm.jpeg",
-    "images/msm.jpeg",
-    "images/msm.jpeg",
-    "images/MSM004-exterior-4.jpg"
+    "images/msm-004-eksterior1.jpg",
+    "images/msm-004-eksterior2.jpg"
         ],
         "interiorPhotos": [
-    "images/MSM004-interior-1.jpg",
-    "images/MSM004-interior-2.jpg",
-    "images/MSM004-interior-3.jpg",
-    "images/MSM004-interior-4.jpg"
+    "images/msm-004-interior1.jpg",
+    "images/msm-004-interior2.jpg",
+    "images/msm-004-interior3.jpg",
+    "images/msm-004-interior4.jpg",
+    "images/msm-004-interior5.jpg",
+    "images/msm-004-interior6.jpg"
         ],
         "type": "JETBUS 3 DOUBLE GLASS",
         "year": "2018",
