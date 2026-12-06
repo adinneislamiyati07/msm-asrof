@@ -547,16 +547,19 @@ window.busFleet = [
         "name": "MSM 021",
         "seatCount": 50,
         "exteriorPhotos": [
-    "images/MSM004-exterior-1.jpg",
-    "images/MSM004-exterior-2.jpg",
-    "images/MSM004-exterior-3.jpg",
-    "images/MSM004-exterior-4.jpg"
+    "images/msm-021-eksterior1.jpg",
+    "images/msm-021-eksterior2.jpg",
+    "images/msm-021-eksterior3.jpg",
+    "images/msm-021-eksterior4.jpg"
         ],
         "interiorPhotos": [
-    "images/MSM004-interior-1.jpg",
-    "images/MSM004-interior-2.jpg",
-    "images/MSM004-interior-3.jpg",
-    "images/MSM004-interior-4.jpg"
+    "images/msm-021-interior1.jpg",
+    "images/msm-021-interior2.jpg",
+    "images/msm-021-interior3.jpg",
+    "images/msm-021-interior5.jpg",
+    "images/msm-021-interior6.jpg",
+    "images/msm-021-interior7.jpg",
+    "images/msm-021-interior8.jpg"
         ],
         "type": "JETBUS 3 DOUBLE GLASS",
         "year": "2017",
@@ -572,16 +575,21 @@ window.busFleet = [
         "name": "MSM 022",
         "seatCount": 59,
         "exteriorPhotos": [
-    "images/MSM004-exterior-1.jpg",
-    "images/MSM004-exterior-2.jpg",
-    "images/MSM004-exterior-3.jpg",
-    "images/MSM004-exterior-4.jpg"
+    "images/msm-022-eksterior1.jpg",
+    "images/msm-022-eksterior2.jpg",
+    "images/msm-022-eksterior3.jpg",
+    "images/msm-022-eksterior4.jpg"
         ],
         "interiorPhotos": [
-    "images/MSM004-interior-1.jpg",
-    "images/MSM004-interior-2.jpg",
-    "images/MSM004-interior-3.jpg",
-    "images/MSM004-interior-4.jpg"
+    "images/msm-022-interior1.jpg",
+    "images/msm-022-interior2.jpg",
+    "images/msm-022-interior3.jpg",
+    "images/msm-022-interior4.jpg",
+    "images/msm-022-interior5.jpg",
+    "images/msm-022-interior6.jpg",
+    "images/msm-022-interior7.jpg",
+    "images/msm-022-interior8.jpg",
+    "images/msm-022-interior9.jpg"
         ],
         "type": "JETBUS 3 DOUBLE GLASS",
         "year": "2018",
@@ -597,16 +605,20 @@ window.busFleet = [
         "name": "MSM 023",
         "seatCount": 59,
         "exteriorPhotos": [
-    "images/MSM004-exterior-1.jpg",
-    "images/MSM004-exterior-2.jpg",
-    "images/MSM004-exterior-3.jpg",
-    "images/MSM004-exterior-4.jpg"
+    "images/msm-023-eksterior1.jpg",
+    "images/msm-023-eksterior2.jpg",
+    "images/msm-023-eksterior3.jpg"
         ],
         "interiorPhotos": [
-    "images/MSM004-interior-1.jpg",
-    "images/MSM004-interior-2.jpg",
-    "images/MSM004-interior-3.jpg",
-    "images/MSM004-interior-4.jpg"
+    "images/msm-023-interior1.jpg",
+    "images/msm-023-interior2.jpg",
+    "images/msm-023-interior3.jpg",
+    "images/msm-023-interior4.jpg",
+    "images/msm-023-interior5.jpg",
+    "images/msm-023-interior6.jpg",
+    "images/msm-023-interior7.jpg",
+    "images/msm-023-interior8.jpg",
+    "images/msm-023-interior9.jpg"
         ],
         "type": "JETBUS 3 DOUBLE GLASS",
         "year": "2018",
@@ -622,16 +634,18 @@ window.busFleet = [
         "name": "MSM 024",
         "seatCount": 35,
         "exteriorPhotos": [
-    "images/MSM004-exterior-1.jpg",
-    "images/MSM004-exterior-2.jpg",
-    "images/MSM004-exterior-3.jpg",
-    "images/MSM004-exterior-4.jpg"
+    "images/msm-024-eksterior1.jpg"
         ],
         "interiorPhotos": [
-    "images/MSM004-interior-1.jpg",
-    "images/MSM004-interior-2.jpg",
-    "images/MSM004-interior-3.jpg",
-    "images/MSM004-interior-4.jpg"
+    "images/msm-024-interior1.jpg",
+    "images/msm-024-interior2.jpg",
+    "images/msm-024-interior3.jpg",
+    "images/msm-024-interior4.jpg",
+    "images/msm-024-interior5.jpg",
+    "images/msm-024-interior6.jpg",
+    "images/msm-024-interior7.jpg",
+    "images/msm-024-interior8.jpg",
+    "images/msm-024-interior9.jpg"
         ],
         "type": "TOURISTA",
         "year": "2020",
