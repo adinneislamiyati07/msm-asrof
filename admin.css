@@ -106,7 +106,7 @@ svg {
 .eyebrow,
 .auth-kicker {
     color: var(--admin-gold-deep);
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 800;
     letter-spacing: .18em;
 }

@@ -948,10 +948,15 @@ window.busFleet = [
     "images/msm-036-eksterior4.jpg"
         ],
         "interiorPhotos": [
-    "images/msm-036-interior-1.jpg",
-    "images/msm-036-interior-2.jpg",
-    "images/msm-036-interior-3.jpg",
-    "images/msm-036-interior-4.jpg"
+    "images/msm-036-interior1.jpg",
+    "images/msm-036-interior2.jpg",
+    "images/msm-036-interior3.jpg",
+    "images/msm-036-interior4.jpg",
+    "images/msm-036-interior5.jpg",
+    "images/msm-036-interior6.jpg",
+    "images/msm-036-interior7.jpg",
+    "images/msm-036-interior8.jpg",
+    "images/msm-036-interior9.jpg"
         ],
         "type": "JETBUS 3 DOUBLE GLASS",
         "year": "2022",
@@ -1069,14 +1074,16 @@ window.busFleet = [
         "exteriorPhotos": [
     "images/msm-039-eksterior1.jpg",
     "images/msm-039-eksterior2.jpg",
-    "images/msm-039-eksterior3.jpg",
-    "images/msm-039-eksterior4.jpg"
+    "images/msm-039-eksterior3.jpg"
         ],
         "interiorPhotos": [
     "images/msm-039-interior1.jpg",
     "images/msm-039-interior2.jpg",
     "images/msm-039-interior3.jpg",
-    "images/msm-039-interior4.jpg"
+    "images/msm-039-interior4.jpg",
+    "images/msm-039-interior5.jpg",
+    "images/msm-039-interior6.jpg",
+    "images/msm-039-interior7.jpg",
         ],
         "type": "JETBUS 3 DOUBLE GLASS",
         "year": "2022",
@@ -1094,14 +1101,19 @@ window.busFleet = [
         "exteriorPhotos": [
     "images/msm-040-eksterior1.jpg",
     "images/msm-040-eksterior2.jpg",
-    "images/msm-040-eksterior3.jpg",
-    "images/msm-040-eksterior4.jpg"
+    "images/msm-040-eksterior3.jpg"
         ],
         "interiorPhotos": [
     "images/msm-040-interior1.jpg",
     "images/msm-040-interior2.jpg",
     "images/msm-040-interior3.jpg",
-    "images/msm-040-interior4.jpg"
+    "images/msm-040-interior4.jpg",
+    "images/msm-040-interior5.jpg",
+    "images/msm-040-interior6.jpg",
+    "images/msm-040-interior7.jpg",
+    "images/msm-040-interior8.jpg",
+    "images/msm-040-interior9.jpg",
+    "images/msm-040-interior10.jpg"
         ],
         "type": "JETBUS 3 DOUBLE GLASS",
         "year": "2023",
@@ -1118,15 +1130,20 @@ window.busFleet = [
         "seatCount": 50,
         "exteriorPhotos": [
     "images/msm-041-eksterior1.jpg",
-    "images/msm-041-eksterior2.jpg",
-    "images/msm-041-eksterior3.jpg",
-    "images/msm-041-eksterior4.jpg"
+    "images/msm-041-eksterior2.jpg"
+    
+    
         ],
         "interiorPhotos": [
     "images/msm-041-interior1.jpg",
     "images/msm-041-interior2.jpg",
     "images/msm-041-interior3.jpg",
-    "images/msm-041-interior4.jpg"
+    "images/msm-041-interior4.jpg",
+    "images/msm-041-interior5.jpg",
+    "images/msm-041-interior6.jpg",
+    "images/msm-041-interior7.jpg",
+    "images/msm-041-interior8.jpg",
+    "images/msm-041-interior9.jpg"
         ],
         "type": "JETBUS 3 DOUBLE GLASS",
         "year": "2023",
@@ -1151,7 +1168,10 @@ window.busFleet = [
     "images/msm-042-interior1.jpg",
     "images/msm-042-interior2.jpg",
     "images/msm-042-interior3.jpg",
-    "images/msm-042-interior4.jpg"
+    "images/msm-042-interior4.jpg",
+    "images/msm-042-interior5.jpg",
+    "images/msm-042-interior6.jpg",
+    "images/msm-042-interior7.jpg"
         ],
         "type": "JETBUS 3 DOUBLE GLASS",
         "year": "2023",
@@ -1169,14 +1189,14 @@ window.busFleet = [
         "exteriorPhotos": [
     "images/msm-043-eksterior1.jpg",
     "images/msm-043-eksterior2.jpg",
-    "images/msm-043-eksterior3.jpg",
-    "images/msm-043-eksterior4.jpg"
+    "images/msm-043-eksterior3.jpg"
         ],
         "interiorPhotos": [
     "images/msm-043-interior1.jpg",
     "images/msm-043-interior2.jpg",
     "images/msm-043-interior3.jpg",
-    "images/msm-043-interior4.jpg"
+    "images/msm-043-interior4.jpg",
+    "images/msm-043-interior5.jpg"
         ],
         "type": "JETBUS 3 DOUBLE GLASS",
         "year": "2023",
@@ -1193,9 +1213,7 @@ window.busFleet = [
         "seatCount": 39,
         "exteriorPhotos": [
     "images/msm-044-eksterior1.jpg",
-    "images/msm-044-eksterior2.jpg",
-    "images/msm-044-eksterior3.jpg",
-    "images/msm-044-eksterior4.jpg"
+    "images/msm-044-eksterior2.jpg"
         ],
         "interiorPhotos": [
     "images/msm-044-interior1.jpg",
@@ -1226,7 +1244,14 @@ window.busFleet = [
     "images/msm-045-interior1.jpg",
     "images/msm-045-interior2.jpg",
     "images/msm-045-interior3.jpg",
-    "images/msm-045-interior4.jpg"
+    "images/msm-045-interior4.jpg",
+    "images/msm-045-interior5.jpg",
+    "images/msm-045-interior6.jpg",
+    "images/msm-045-interior7.jpg",
+    "images/msm-045-interior8.jpg",
+    "images/msm-045-interior9.jpg",
+    "images/msm-045-interior10.jpg",
+    "images/msm-045-interior11.jpg"
         ],
         "type": "JETBUS 5 DOUBLE GLASS",
         "year": "2023",
@@ -1270,13 +1295,19 @@ window.busFleet = [
     "images/msm-047-eksterior1.jpg",
     "images/msm-047-eksterior2.jpg",
     "images/msm-047-eksterior3.jpg",
-    "images/msm-047-eksterior4.jpg"
+    "images/msm-047-eksterior4.jpg",
+    "images/msm-047-eksterior5.jpg"
         ],
         "interiorPhotos": [
     "images/msm-047-interior1.jpg",
     "images/msm-047-interior2.jpg",
     "images/msm-047-interior3.jpg",
-    "images/msm-047-interior4.jpg"
+    "images/msm-047-interior4.jpg",
+    "images/msm-047-interior5.jpg",
+    "images/msm-047-interior6.jpg",
+    "images/msm-047-interior7.jpg",
+    "images/msm-047-interior8.jpg",
+    "images/msm-047-interior9.jpg"
         ],
         "type": "JETBUS 5 DOUBLE GLASS",
         "year": "2023",
@@ -1294,14 +1325,18 @@ window.busFleet = [
         "exteriorPhotos": [
     "images/msm-048-eksterior1.jpg",
     "images/msm-048-eksterior2.jpg",
-    "images/msm-048-eksterior3.jpg",
-    "images/msm-048-eksterior4.jpg"
+    "images/msm-048-eksterior3.jpg"
         ],
         "interiorPhotos": [
     "images/msm-048-interior1.jpg",
     "images/msm-048-interior2.jpg",
     "images/msm-048-interior3.jpg",
-    "images/msm-048-interior4.jpg"
+    "images/msm-048-interior4.jpg",
+    "images/msm-048-interior5.jpg",
+    "images/msm-048-interior6.jpg",
+    "images/msm-048-interior7.jpg",
+    "images/msm-048-interior8.jpg",
+    "images/msm-048-interior9.jpg"
         ],
         "type": "JETBUS 5 DOUBLE GLASS",
         "year": "2023",
@@ -1319,14 +1354,14 @@ window.busFleet = [
         "exteriorPhotos": [
     "images/msm-049-eksterior1.jpg",
     "images/msm-049-eksterior2.jpg",
-    "images/msm-049-eksterior3.jpg",
-    "images/msm-049-eksterior4.jpg"
+    "images/msm-049-eksterior3.jpg"
         ],
         "interiorPhotos": [
     "images/msm-049-interior1.jpg",
     "images/msm-049-interior2.jpg",
     "images/msm-049-interior3.jpg",
-    "images/msm-049-interior4.jpg"
+    "images/msm-049-interior4.jpg",
+    "images/msm-049-interior5.jpg"
         ],
         "type": "JETBUS 5 DOUBLE GLASS",
         "year": "2023",
@@ -1342,10 +1377,10 @@ window.busFleet = [
         "name": "MSM 050",
         "seatCount": 50,
         "exteriorPhotos": [
+    "images/msm-050-eksterior5.jpg",
     "images/msm-050-eksterior1.jpg",
-    "images/msm-050-eksterior2.jpg",
     "images/msm-050-eksterior3.jpg",
-    "images/msm-050-eksterior4.jpg"
+    "images/msm-050-eksterior2.jpg"
         ],
         "interiorPhotos": [
     "images/msm-050-interior1.jpg",
@@ -1369,14 +1404,19 @@ window.busFleet = [
         "exteriorPhotos": [
     "images/msm-051-eksterior1.jpg",
     "images/msm-051-eksterior2.jpg",
-    "images/msm-051-eksterior3.jpg",
-    "images/msm-051-eksterior4.jpg"
+    "images/msm-051-eksterior3.jpg"
         ],
         "interiorPhotos": [
     "images/msm-051-interior1.jpg",
     "images/msm-051-interior2.jpg",
     "images/msm-051-interior3.jpg",
-    "images/msm-051-interior4.jpg"
+    "images/msm-051-interior4.jpg",
+    "images/msm-051-interior5.jpg",
+    "images/msm-051-interior6.jpg",
+    "images/msm-051-interior7.jpg",
+    "images/msm-051-interior8.jpg",
+    "images/msm-051-interior9.jpg",
+    "images/msm-051-interior10.jpg",
         ],
         "type": "JETBUS 3 DOUBLE GLASS",
         "year": "2024",
@@ -1394,14 +1434,19 @@ window.busFleet = [
         "exteriorPhotos": [
     "images/msm-052-eksterior1.jpg",
     "images/msm-052-eksterior2.jpg",
-    "images/msm-052-eksterior3.jpg",
-    "images/msm-052-eksterior4.jpg"
+    "images/msm-052-eksterior3.jpg"
         ],
         "interiorPhotos": [
     "images/msm-052-interior1.jpg",
     "images/msm-052-interior2.jpg",
     "images/msm-052-interior3.jpg",
-    "images/msm-052-interior4.jpg"
+    "images/msm-052-interior4.jpg",
+    "images/msm-052-interior5.jpg",
+    "images/msm-052-interior6.jpg",
+    "images/msm-052-interior7.jpg",
+    "images/msm-052-interior8.jpg",
+    "images/msm-052-interior9.jpg",
+    "images/msm-052-interior10.jpg"
         ],
         "type": "JETBUS 5 DOUBLE GLASS",
         "year": "2024",
@@ -1419,14 +1464,21 @@ window.busFleet = [
         "exteriorPhotos": [
     "images/msm-053-eksterior1.jpg",
     "images/msm-053-eksterior2.jpg",
-    "images/msm-053-eksterior3.jpg",
-    "images/msm-053-eksterior4.jpg"
+    "images/msm-053-eksterior3.jpg"
         ],
         "interiorPhotos": [
     "images/msm-053-interior1.jpg",
     "images/msm-053-interior2.jpg",
     "images/msm-053-interior3.jpg",
-    "images/msm-053-interior4.jpg"
+    "images/msm-053-interior4.jpg",
+    "images/msm-053-interior5.jpg",
+    "images/msm-053-interior6.jpg",
+    "images/msm-053-interior7.jpg",
+    "images/msm-053-interior8.jpg",
+    "images/msm-053-interior9.jpg",
+    "images/msm-053-interior10.jpg",
+    "images/msm-053-interior11.jpg",
+    "images/msm-053-interior12.jpg",
         ],
         "type": "JETBUS 5 DOUBLE GLASS",
         "year": "2024",
@@ -1445,13 +1497,21 @@ window.busFleet = [
     "images/msm-054-eksterior1.jpg",
     "images/msm-054-eksterior2.jpg",
     "images/msm-054-eksterior3.jpg",
-    "images/msm-054-eksterior4.jpg"
+    "images/msm-054-eksterior4.jpg",
+    "images/msm-054-eksterior5.jpg"
         ],
         "interiorPhotos": [
     "images/msm-054-interior1.jpg",
     "images/msm-054-interior2.jpg",
     "images/msm-054-interior3.jpg",
-    "images/msm-054-interior4.jpg"
+    "images/msm-054-interior4.jpg",
+    "images/msm-054-interior5.jpg",
+    "images/msm-054-interior6.jpg",
+    "images/msm-054-interior7.jpg",
+    "images/msm-054-interior8.jpg",
+    "images/msm-054-interior9.jpg",
+    "images/msm-054-interior10.jpg",
+    "images/msm-054-interior11.jpg"
         ],
         "type": "JETBUS 5 DOUBLE GLASS",
         "year": "2024",
