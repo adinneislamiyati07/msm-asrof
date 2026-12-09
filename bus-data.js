@@ -995,7 +995,7 @@ window.busFleet = [
             "standard": {
                 "label": "Standar",
                 "seatCount": 46,
-                "facilities": ["AC", "TV", "WiFi"],
+                "facilities": ["Full AC", "Reclining Seats", "Legrest", "Safety Belt", "USB Charging Port", "LCD TV", "Head Unit (Android)", "Dispenser", "Smoking Room", "Toilet", "Bagasi", "Bantal", "Selimut", "Wireless Karaoke"], 
                 "interiorPhotos": [
                     "images/inte1(003).jpg",
                     "images/inte2(003).jpg",
@@ -1007,7 +1007,7 @@ window.busFleet = [
                 "label": "Legrest (28 Seat)",
                 "seatCount": 28,
                 "dailyRate": 5500000,
-                "facilities": ["AC", "TV", "WiFi", "Legrest", "Toilet", "Smoking Area"],
+                "facilities": ["Full AC", "Reclining Seats", "Legrest", "Safety Belt", "USB Charging Port", "LCD TV", "Head Unit (Android)", "Dispenser", "Smoking Room", "Toilet", "Bagasi", "Bantal", "Selimut", "Wireless Karaoke"],
                 "interiorPhotos": [
                     "images/inte1(001).jpg",
                     "images/inte2(001).jpg",
@@ -1045,7 +1045,7 @@ window.busFleet = [
             "standard": {
                 "label": "Standar",
                 "seatCount": 46,
-                "facilities": ["AC", "TV", "WiFi"],
+                "facilities": ["Full AC", "Reclining Seats", "Legrest", "Safety Belt", "USB Charging Port", "LCD TV", "Head Unit (Android)", "Dispenser", "Smoking Room", "Toilet", "Bagasi", "Bantal", "Selimut", "Wireless Karaoke"],
                 "interiorPhotos": [
                     "images/inte1(003).jpg",
                     "images/inte2(003).jpg",
@@ -1057,7 +1057,7 @@ window.busFleet = [
                 "label": "Legrest (28 Seat)",
                 "seatCount": 28,
                 "dailyRate": 5500000,
-                "facilities": ["AC", "TV", "WiFi", "Legrest", "Toilet", "Smoking Area"],
+                "facilities": ["Full AC", "Reclining Seats", "Legrest", "Safety Belt", "USB Charging Port", "LCD TV", "Head Unit (Android)", "Dispenser", "Smoking Room", "Toilet", "Bagasi", "Bantal", "Selimut", "Wireless Karaoke"],
                 "interiorPhotos": [
                     "images/inte1(001).jpg",
                     "images/inte2(001).jpg",
