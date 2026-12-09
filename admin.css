@@ -876,8 +876,8 @@ svg {
 .admin-footer {
     padding: 22px 4px 0;
     color: #9aa3af;
-    font-size: 9px;
-    text-align: right;
+    font-size: 10px;
+    text-align: center;
 }
 
 @media (max-width: 900px) {
